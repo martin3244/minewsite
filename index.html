@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+}
+
+.calculator{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+#display{
+    width:100%;
+    height:50px;
+    font-size:22px;
+    margin-bottom:10px;
+    padding:5px;
+    text-align:right;
+}
+
+button{
+    width:60px;
+    height:50px;
+    font-size:18px;
+    margin:3px;
+    cursor:pointer;
+}
+
+#resultPage{
+    display:none;
+    text-align:center;
+}
+
+img{
+    max-width:400px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator" id="calc">
+    <input type="text" id="display" readonly>
+
+    <br>
+
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button onclick="add('+')">+</button>
+    <br>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button onclick="add('-')">-</button>
+    <br>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('*')">*</button>
+    <br>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="clearDisplay()">C</button>
+    <button onclick="calculate()">=</button>
+    <button onclick="add('/')">/</button>
+</div>
+
+<!-- Hidden result section -->
+<div id="resultPage">
+    <h1>You got 100 🎉</h1>
+    <img src="https://ik.imagekit.io/oi38j0y7g/photo_2026-01-21_00-11-56.jpg?updatedAt=1768944707413">
+    <br><br>
+    <button onclick="goBack()">Back to Calculator</button>
+</div>
+
+<script>
+function add(value){
+    document.getElementById("display").value += value;
+}
+
+function clearDisplay(){
+    document.getElementById("display").value = "";
+}
+
+function calculate(){
+    try{
+        let result = eval(document.getElementById("display").value);
+        document.getElementById("display").value = result;
+
+        // Check if result is 100
+        if(result == 100){
+            document.getElementById("calc").style.display = "none";
+            document.getElementById("resultPage").style.display = "block";
+        }
+
+    }catch{
+        alert("Invalid calculation");
+    }
+}
+
+function goBack(){
+    document.getElementById("calc").style.display = "block";
+    document.getElementById("resultPage").style.display = "none";
+    clearDisplay();
+}
+</script>
+
+</body>
+</html>
